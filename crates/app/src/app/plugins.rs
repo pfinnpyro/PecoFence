@@ -604,6 +604,12 @@ impl Plugins {
     /// that index takes down is taken down now (no fence runs yet).
     pub(super) fn load(config: &Path) -> Self {
         let root = config.parent().unwrap_or(Path::new(".")).join("plugins");
+        if !pecofence_core::hardened::PLUGINS {
+            return Plugins {
+                root,
+                ..Default::default()
+            };
+        }
         let saved = std::fs::read(root.join("index.json")).ok();
         let index = saved
             .and_then(|b| list::parse_index(&b).ok())
@@ -792,6 +798,9 @@ impl App {
     }
 
     pub(super) fn restore_plugin_inventory(&mut self) {
+        if !pecofence_core::hardened::PLUGINS {
+            return;
+        }
         let before = self.state.config.plugins.clone();
         for job in self.plugins.begin_restores(&mut self.state.config.plugins) {
             let id = job.id.clone();
@@ -973,6 +982,9 @@ impl App {
 
     /// Asks for the plugin index (also each time 设置 › 小工具 is shown).
     pub(super) fn fetch_plugins(&mut self) {
+        if !pecofence_core::hardened::PLUGINS {
+            return;
+        }
         self.plugins.asked_open |= self.settings.is_some();
         if self.plugins.status == Status::Loading {
             return;
@@ -1804,6 +1816,9 @@ impl App {
     /// 加载本地插件…: the user picks the folder of a web plugin; it is read off the UI thread and
     /// the question comes with what its plugin.json declares (`preview_local`).
     fn pick_local(&mut self) {
+        if !pecofence_core::hardened::PLUGINS {
+            return;
+        }
         if self.held_scripts_wait() {
             return self.settings_error(super::settings::scripts_held_text());
         }

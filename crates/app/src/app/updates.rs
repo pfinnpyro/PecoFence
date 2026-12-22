@@ -527,7 +527,7 @@ pub(crate) fn confirm_zip_update() {
 impl App {
     /// `None` for the Store edition, which shows no update controls.
     fn update_edition(&self) -> Option<&'static str> {
-        if pecofence_platform::process::is_packaged() {
+        if !pecofence_core::hardened::UPDATES || pecofence_platform::process::is_packaged() {
             return None;
         }
         let installed = std::env::current_exe()

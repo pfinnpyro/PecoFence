@@ -1,4 +1,7 @@
 ; Compile through scripts/make-windows.ps1 using the shared release payload.
+#if Ver < EncodeVer(6, 7, 0)
+  #error Inno Setup 6.7 or later is required
+#endif
 #ifndef PayloadDir
   #error PayloadDir is required
 #endif
@@ -60,8 +63,14 @@ RestartApplications=no
 
 [Languages]
 Name: "en"; MessagesFile: "compiler:Default.isl"
+#if FileExists(CompilerPath + "Languages\ChineseSimplified.isl")
+  #define Has_zh_CN
 Name: "zh_CN"; MessagesFile: "compiler:Languages\ChineseSimplified.isl"
+#endif
+#if FileExists(CompilerPath + "Languages\ChineseTraditional.isl")
+  #define Has_zh_TW
 Name: "zh_TW"; MessagesFile: "compiler:Languages\ChineseTraditional.isl"
+#endif
 Name: "ja"; MessagesFile: "compiler:Languages\Japanese.isl"
 Name: "ko"; MessagesFile: "compiler:Languages\Korean.isl"
 Name: "de"; MessagesFile: "compiler:Languages\German.isl"
@@ -73,9 +82,6 @@ Name: "it"; MessagesFile: "compiler:Languages\Italian.isl"
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
-; Ticked by default, on a first installation only. Unticked, PecoFence starts with the
-; statistics switched off (ApplyUsageStatsTask).
-Name: "usagestats"; Description: "{cm:SendUsageStats}"; Check: IsFirstInstall
 
 [Files]
 ; Explicit payload: never collect config, caches or arbitrary files from a checkout.
@@ -103,8 +109,12 @@ Filename: "{app}\pecofence.exe"; Flags: nowait; Check: RestartAfterUpdate
 
 [CustomMessages]
 en.AlreadyInstalled=PecoFence is already installed in %1. To install it in another folder, uninstall it first.
+#ifdef Has_zh_CN
 zh_CN.AlreadyInstalled=PecoFence 已经装在 %1。想换个位置，请先卸载。
+#endif
+#ifdef Has_zh_TW
 zh_TW.AlreadyInstalled=PecoFence 已經安裝在 %1。想換個位置，請先解除安裝。
+#endif
 ja.AlreadyInstalled=PecoFence はすでに %1 にインストールされています。別のフォルダーに入れるには、先にアンインストールしてください。
 ko.AlreadyInstalled=PecoFence가 이미 %1에 설치되어 있습니다. 다른 폴더에 설치하려면 먼저 제거하세요.
 de.AlreadyInstalled=PecoFence ist bereits in %1 installiert. Um es in einen anderen Ordner zu installieren, deinstalliere es zuerst.
@@ -114,8 +124,12 @@ pt_BR.AlreadyInstalled=O PecoFence já está instalado em %1. Para instalá-lo e
 ru.AlreadyInstalled=PecoFence уже установлен в %1. Чтобы установить его в другую папку, сначала удалите его.
 it.AlreadyInstalled=PecoFence è già installato in %1. Per installarlo in un’altra cartella, disinstallalo prima.
 en.InvalidDestination=This folder already contains other files. Choose an empty folder, or the folder that already contains PecoFence.
+#ifdef Has_zh_CN
 zh_CN.InvalidDestination=这个文件夹里已经有别的文件了。请选一个空文件夹，或者原来放 PecoFence 的文件夹。
+#endif
+#ifdef Has_zh_TW
 zh_TW.InvalidDestination=這個資料夾裡已經有其他檔案。請選一個空資料夾，或原本放 PecoFence 的資料夾。
+#endif
 ja.InvalidDestination=このフォルダーには別のファイルがあります。空のフォルダーか、PecoFence が入っているフォルダーを選んでください。
 ko.InvalidDestination=이 폴더에는 이미 다른 파일이 있습니다. 빈 폴더나 PecoFence가 들어 있는 폴더를 선택하세요.
 de.InvalidDestination=Dieser Ordner enthält bereits andere Dateien. Wähle einen leeren Ordner oder den Ordner, in dem PecoFence schon liegt.
@@ -125,8 +139,12 @@ pt_BR.InvalidDestination=Esta pasta já tem outros arquivos. Escolha uma pasta v
 ru.InvalidDestination=В этой папке уже есть другие файлы. Выберите пустую папку или ту, где уже лежит PecoFence.
 it.InvalidDestination=Questa cartella contiene già altri file. Scegli una cartella vuota o quella che contiene già PecoFence.
 en.NewerVersion=A newer version of PecoFence is already installed. Uninstall it first to install this older version. Your settings and fences are kept.
+#ifdef Has_zh_CN
 zh_CN.NewerVersion=已经装了更新的 PecoFence。要装这个旧版本，请先卸载。设置和栅栏都会保留。
+#endif
+#ifdef Has_zh_TW
 zh_TW.NewerVersion=已經安裝了較新的 PecoFence。要安裝這個舊版本，請先解除安裝。設定和圍欄都會保留。
+#endif
 ja.NewerVersion=新しいバージョンの PecoFence がインストールされています。この古いバージョンを入れるには、先にアンインストールしてください。設定とフェンスは残ります。
 ko.NewerVersion=더 최신 버전의 PecoFence가 설치되어 있습니다. 이 이전 버전을 설치하려면 먼저 제거하세요. 설정과 펜스는 그대로 남습니다.
 de.NewerVersion=Eine neuere Version von PecoFence ist bereits installiert. Um diese ältere Version zu installieren, deinstalliere sie zuerst. Deine Einstellungen und Bereiche bleiben erhalten.
@@ -135,17 +153,6 @@ es.NewerVersion=Ya hay una versión más reciente de PecoFence instalada. Para i
 pt_BR.NewerVersion=Uma versão mais recente do PecoFence já está instalada. Para instalar esta versão anterior, desinstale-a primeiro. Suas configurações e grupos são mantidos.
 ru.NewerVersion=Уже установлена более новая версия PecoFence. Чтобы установить старую версию, сначала удалите новую. Настройки и области сохранятся.
 it.NewerVersion=È già installata una versione più recente di PecoFence. Per installare questa versione precedente, disinstalla prima quella più recente. Le impostazioni e i riquadri vengono mantenuti.
-en.SendUsageStats=Send usage statistics to help improve PecoFence
-zh_CN.SendUsageStats=发送使用统计，帮助改进 PecoFence
-zh_TW.SendUsageStats=傳送使用統計，協助改善 PecoFence
-ja.SendUsageStats=使用状況の統計を送信して PecoFence の改善に協力する
-ko.SendUsageStats=사용 통계를 보내 PecoFence 개선에 참여
-de.SendUsageStats=Nutzungsstatistiken senden, um PecoFence zu verbessern
-fr.SendUsageStats=Envoyer des statistiques d'utilisation pour aider à améliorer PecoFence
-es.SendUsageStats=Enviar estadísticas de uso para ayudar a mejorar PecoFence
-pt_BR.SendUsageStats=Enviar estatísticas de uso para ajudar a melhorar o PecoFence
-ru.SendUsageStats=Отправлять статистику использования, чтобы помочь улучшить PecoFence
-it.SendUsageStats=Invia statistiche di utilizzo per aiutare a migliorare PecoFence
 
 [Code]
 const
@@ -153,7 +160,7 @@ const
   RunKey = 'Software\Microsoft\Windows\CurrentVersion\Run';
 
 var
-  Updating, Installed, FirstInstall: Boolean;
+  Updating, Installed: Boolean;
 
 function OpenProcess(Access: DWORD; Inherit: BOOL; Pid: DWORD): THandle;
   external 'OpenProcess@kernel32.dll stdcall';
@@ -173,8 +180,6 @@ var
   Processes: array of THandle;
   Waiting: Boolean;
 begin
-  { Read here: by ssPostInstall Setup has registered this installation. }
-  FirstInstall := not RegKeyExists(HKCU, UninstallKey);
   Pids := ExpandConstant('{param:UPDATE|}');
   Updating := Pids <> '';
   Count := 0;
@@ -206,44 +211,10 @@ begin
   Result := True;
 end;
 
-{ The usage statistics task is offered on a first installation only: an upgrade, also a silent
-  one, leaves the setting as it is. }
-function IsFirstInstall: Boolean;
-begin
-  Result := FirstInstall;
-end;
-
-{ First installation: the usage statistics box decides. PecoFence's configuration may not
-  exist yet, so an unticked box leaves a file: PecoFence finds it at its next start, switches
-  the statistics off and deletes it (AppState::load in crates/app/src/state.rs). A ticked box
-  removes the file that an earlier installation which never ran may have left. Test installers
-  leave the developer's own PecoFence alone and only log the unticked box. }
-procedure ApplyUsageStatsTask;
-var
-  Marker: String;
-  Unticked: Boolean;
-begin
-  Marker := ExpandConstant('{localappdata}\PecoFence\usage.off');
-  Unticked := not WizardIsTaskSelected('usagestats');
-#ifdef TestIdentity
-  if Unticked then
-    Log('Test identity: would write ' + Marker);
-#else
-  if not Unticked then
-    DeleteFile(Marker)
-  else if ForceDirectories(ExtractFileDir(Marker)) and SaveStringToFile(Marker, '', False) then
-    Log('Usage statistics unticked: wrote ' + Marker)
-  else
-    Log('Usage statistics unticked: could not write ' + Marker);
-#endif
-end;
-
 procedure CurStepChanged(CurStep: TSetupStep);
 begin
   if CurStep = ssPostInstall then begin
     Installed := True;
-    if FirstInstall then
-      ApplyUsageStatsTask;
   end;
 end;
 

@@ -91,6 +91,9 @@ impl App {
     /// At the end of a start: decides whether this run may record, switches the recorder on
     /// when 「发送使用统计」 is on, and records how the run started.
     pub(super) fn begin_usage(&mut self, args: &Args, after_explorer_s: Option<f64>) {
+        if !pecofence_core::hardened::USAGE_STATS {
+            return;
+        }
         let test_url = pecofence_core::brand::var(URL_VAR)
             .ok()
             .filter(|url| url.starts_with("http://127.0.0.1:"));

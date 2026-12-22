@@ -3695,8 +3695,8 @@
     fbSend.classList.add('sending'); fbSend.disabled = true;
     let status = 0;
     try {
-      const response = await fetch(fbInfo.url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(report), signal: AbortSignal.timeout(20000) });
-      status = response.status;
+      // Hardened build: reports are never sent; the page shows that the server is out of reach.
+      throw new Error('sending is switched off');
     } catch (_) { status = 0; }
     send({ type: 'action', name: 'feedbackResult', status });
     fbSend.classList.remove('sending'); fbSend.disabled = false;

@@ -8,6 +8,7 @@ pub mod everything;
 pub mod folder_write;
 pub mod found_layout;
 pub mod geometry;
+pub mod hardened;
 pub mod hotkey;
 pub mod i18n;
 pub mod log_file;

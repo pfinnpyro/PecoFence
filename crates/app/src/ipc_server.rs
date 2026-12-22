@@ -294,6 +294,16 @@ fn serve(connection: File, control: isize, pending: &PendingQueue, active: &Atom
         }
         // A malformed request came from a live client: answer, but do not wait for it to read.
         Err(ReadError::Rejected(error)) => (String::from("-"), Response::err(error), false, None),
+        Ok(request)
+            if !pecofence_core::hardened::REMOTE_CONTROL
+                && !matches!(request.method, pecofence_ipc::Method::SettingsOpenUi) =>
+        {
+            let error = IpcError::new(
+                ErrorCode::Unsupported,
+                "remote control is switched off in this build",
+            );
+            (request.method.name(), Response::err(error), true, None)
+        }
         Ok(request) => {
             let method = request.method.name();
             let is_stream = request.method.is_stream();

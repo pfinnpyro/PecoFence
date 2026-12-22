@@ -331,6 +331,9 @@ fn request(
     let started = Instant::now();
     let plugin = reach != Reach::App;
     let (secure, name, port, path) = split_url(url, reach)?;
+    if !pecofence_core::hardened::INTERNET && name != "127.0.0.1" && name != "localhost" {
+        return Err("this build makes no internet requests".into());
+    }
     let (mut server, mut headers) = (name.clone(), headers.to_string());
     let mut pinned = Vec::new();
     // An IPv6 host is `[...]` in an address and bare for the resolver.

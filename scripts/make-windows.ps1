@@ -96,7 +96,7 @@ try {
       Compress-Archive -Path "$stage/*" -DestinationPath $zip -Force
       Write-Checksum $zip
     } else {
-      & $Iscc --quiet "--define=PayloadDir=$stage" "--define=AppVersion=$Version" "--define=Repository=$Repository" "--output-dir=$distRoot" "--output-filename=$baseName-setup" packaging/inno/pecofence.iss
+      & $Iscc /Q "/DPayloadDir=$stage" "/DAppVersion=$Version" "/DRepository=$Repository" "/O$distRoot" "/F$baseName-setup" packaging/inno/pecofence.iss
       if ($LASTEXITCODE -ne 0) { throw "Inno Setup compilation failed" }
       Write-Checksum (Join-Path $distRoot "$baseName-setup.exe")
     }

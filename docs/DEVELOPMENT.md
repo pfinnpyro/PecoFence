@@ -7,7 +7,7 @@
 - Visual Studio Build Tools with the Desktop development with C++ workload and Windows SDK.
 - Microsoft Edge WebView2 Runtime to use Settings.
 - Python 3 for catalog checks/source packaging; Node.js for the settings browser tests.
-- Inno Setup 7 for the setup EXE; packaging tests use Python 3.11+ (CI uses 3.12).
+- Inno Setup 7, or 6.7 or later, for the setup EXE (6.x omits the Chinese setup languages); packaging tests use Python 3.11+ (CI uses 3.12).
 
 ## Build and run
 

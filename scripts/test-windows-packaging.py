@@ -1,6 +1,6 @@
 """Verify packaged bytes and exercise the real installer under a unique test identity.
 
-Run after make-windows.ps1. Requires Python 3.11+ and Inno Setup 7. Never installs
+Run after make-windows.ps1. Requires Python 3.11+ and Inno Setup 6.7+ or 7. Never installs
 the production setup EXE or launches PecoFence. Reports/logs stay under .cache/.
 """
 import argparse
@@ -75,7 +75,7 @@ def find_iscc(path):
                              f". '{script}'; Find-Iscc '{argument}'"], cwd=ROOT, env=env,
                             startupinfo=HIDDEN, capture_output=True, text=True,
                             encoding="utf-8", errors="replace", timeout=90)
-    assert result.returncode == 0, f"Inno Setup 7 not found:\n{result.stdout}\n{result.stderr}"
+    assert result.returncode == 0, f"Inno Setup compiler not found:\n{result.stdout}\n{result.stderr}"
     return result.stdout.strip().splitlines()[-1]
 
 
@@ -153,10 +153,10 @@ def main():
         # Synthetic versions test upgrade policy without altering workspace versions.
         for number in (1, 2):
             test_version = f"0.0.{number}"
-            run([iscc, "--quiet", f"--define=PayloadDir={fixture}",
-                 f"--define=AppVersion={test_version}", f"--define=Repository={args.repository}",
-                 f"--define=TestIdentity={identity}", f"--output-dir={stage}",
-                 f"--output-filename=setup-{number}", ROOT / "packaging/inno/pecofence.iss"])
+            run([iscc, "/Q", f"/DPayloadDir={fixture}",
+                 f"/DAppVersion={test_version}", f"/DRepository={args.repository}",
+                 f"/DTestIdentity={identity}", f"/O{stage}",
+                 f"/Fsetup-{number}", ROOT / "packaging/inno/pecofence.iss"])
             installers.append(stage / f"setup-{number}.exe")
         old, new = installers
 

@@ -631,16 +631,16 @@ impl Plugin {
         let mut result = self
             .ctx
             .with(|ctx| f(&ctx).map_err(|e| CaughtError::from_error(&ctx, e).to_string()));
-        while result.is_ok() {
-            match self.rt.execute_pending_job() {
-                Ok(true) => {}
-                Ok(false) => break,
-                Err(job) => {
-                    result = Err(job.0.with(|ctx| {
-                        CaughtError::from_error(&ctx, rquickjs::Error::Exception).to_string()
-                    }))
-                }
-            }
+        if result.is_ok() {
+            result = self.ctx.with(|ctx| {
+                ctx.drain_jobs().map_err(|job| {
+                    let error = match job.into_value(&ctx) {
+                        Ok(thrown) => ctx.throw(thrown),
+                        Err(error) => error,
+                    };
+                    CaughtError::from_error(&ctx, error).to_string()
+                })
+            });
         }
         self.deadline.set(None);
         let rejected = std::mem::take(&mut *self.rejected.borrow_mut());
