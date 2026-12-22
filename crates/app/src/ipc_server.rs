@@ -530,6 +530,38 @@ mod tests {
     use super::*;
     use pecofence_ipc::Method;
 
+    #[test]
+    fn the_pipe_takes_no_command_but_open_settings() {
+        use std::io::{BufRead, BufReader, Write};
+        let name = format!(r"\\.\pipe\pecofence-test-hardened-{}", std::process::id());
+        let pending = PendingQueue::default();
+        let _server = IpcServer::start(&name, HWND(std::ptr::null_mut()), pending.clone()).unwrap();
+        let send = |method: Method| {
+            let mut pipe = std::fs::OpenOptions::new()
+                .read(true)
+                .write(true)
+                .open(&name)
+                .unwrap();
+            let line = serde_json::to_string(&Request::new(method)).unwrap();
+            writeln!(pipe, "{line}").unwrap();
+            pipe
+        };
+
+        let mut reply = String::new();
+        BufReader::new(send(Method::PeekStart))
+            .read_line(&mut reply)
+            .unwrap();
+        assert!(reply.contains("switched off"), "{reply}");
+        assert!(pending.lock().unwrap().is_empty());
+
+        let _pipe = send(Method::SettingsOpenUi);
+        let begun = std::time::Instant::now();
+        while pending.lock().unwrap().is_empty() {
+            assert!(begun.elapsed() < Duration::from_secs(5), "not queued");
+            std::thread::sleep(Duration::from_millis(10));
+        }
+    }
+
     fn read(text: &str) -> Result<Request, ReadError> {
         read_request(text.as_bytes())
     }

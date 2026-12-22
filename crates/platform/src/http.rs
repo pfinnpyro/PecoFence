@@ -620,7 +620,12 @@ mod tests {
         assert_eq!(accepted, Err(std::io::ErrorKind::WouldBlock));
         let error =
             fetch_local("GET", "http://10.255.255.1:9/", "t", "", &[], 100, false).unwrap_err();
-        assert!(error.contains("not an address of this computer"), "{error}");
+        let refused = if pecofence_core::hardened::INTERNET {
+            "not an address of this computer"
+        } else {
+            "no internet requests"
+        };
+        assert!(error.contains(refused), "{error}");
     }
 
     #[test]
