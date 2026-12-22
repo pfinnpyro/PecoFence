@@ -1855,8 +1855,9 @@ impl App {
         let icons_changed = new.icons != old.icons;
         let font_changed = new.font != old.font;
         let push_changed = new.roll_up.push_neighbors != old.roll_up.push_neighbors;
-        let inbox_hiding_changed =
-            new.hide_inbox_when_icons_shown != old.hide_inbox_when_icons_shown;
+        let inbox_hiding_changed = new.hide_inbox_when_icons_shown
+            != old.hide_inbox_when_icons_shown
+            || new.hide_loose_items != old.hide_loose_items;
         // A tool switched on brings its fences back; switched off, they go.
         let tools_changed = new.tools != old.tools;
         // The user's own turn of the 小工具 switch (on the page or by the command line) is the

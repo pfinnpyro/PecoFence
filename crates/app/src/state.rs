@@ -1478,13 +1478,17 @@ impl AppState {
                     && f.tool.is_none()
                     && !self.can_go_up(f.id)
                     && self.unsorted_held_items_of(f).next().is_none();
+                // 隐藏，也不显示“桌面”栅栏: the loose items have no window at all.
+                let loose = settings.hide_real_icons
+                    && settings.hide_loose_items
+                    && (areas.contains(&f.id) || f.kind == FenceKind::Inbox);
                 let beside_windows_icons = for_windows_icons
                     && (areas.contains(&f.id)
                         || (f.kind == FenceKind::Inbox && settings.hide_inbox_when_icons_shown));
                 // A tool that is switched off shows nothing (tool fences never join tabs).
                 let tool_off = f.tool.is_some_and(|t| !t.enabled(&settings.tools));
                 tool_off
-                    || ((empty || beside_windows_icons)
+                    || ((empty || loose || beside_windows_icons)
                         && f.tab_host.is_none()
                         && self.tabs_of(f.id).len() <= 1)
             })
@@ -6369,6 +6373,21 @@ mod tests {
         state.move_items(&[item], inbox);
         assert_eq!(state.hidden_fences(), vec![other]);
         state.move_items(&[item], other);
+        assert!(state.hidden_fences().is_empty());
+    }
+
+    #[test]
+    fn loose_items_can_be_hidden_with_the_windows_icons() {
+        let mut state = test_state();
+        let inbox = state.inbox_id().unwrap();
+        add_item(&mut state, inbox, "new");
+        assert!(state.config.settings.hide_real_icons);
+        assert!(state.hidden_fences().is_empty());
+        state.config.settings.hide_loose_items = true;
+        assert_eq!(state.hidden_fences(), vec![inbox]);
+        // With the Windows icons shown, the other choices of the list decide.
+        state.config.settings.hide_real_icons = false;
+        state.set_desktop_layout(inbox, false);
         assert!(state.hidden_fences().is_empty());
     }
 

@@ -11,3 +11,8 @@ Based on DayuanJiang/PecoFence 0.5.6 (commit 0f8f73ee). The switches are in `cra
 
 Not covered: the Microsoft Edge WebView2 runtime's own network use, links you open in a browser,
 and programs that your own script fences start. No fixes from upstream arrive by themselves.
+
+## Added
+
+- Settings › General › Windows desktop icons has a fourth choice, "Hidden, without the Desktop
+  fence": items in no fence are not shown at all. The files stay in the Desktop folder.

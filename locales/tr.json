@@ -1215,5 +1215,8 @@
   "文件对话框意外关闭了，请再试一次。": "Dosya penceresi beklenmedik şekilde kapandı. Lütfen tekrar deneyin.",
   "无法打开属性。": "Özellikler açılamadı.",
   "早先的版本把一份布局存在了临时文件夹里：{0} 个栅栏，最后保存于 {1}。\n{2}\n要接着用吗？原来的文件夹保持原样。": "Önceki bir sürüm geçici klasörde bir yerleşim bırakmış. Kutular: {0}. Son kayıt: {1}.\n{2}\nBurada kullanmayı sürdürmek ister misiniz? Özgün klasör olduğu gibi kalır.",
-  "文件操作没有完成，请检查文件。": "Dosya işlemi tamamlanmadı. Lütfen dosyaları kontrol edin."
+  "文件操作没有完成，请检查文件。": "Dosya işlemi tamamlanmadı. Lütfen dosyaları kontrol edin.",
+  "隐藏，也不显示“桌面”栅栏": "Gizli, “Masaüstü” çiti de gösterilmez",
+  "Windows 自己的图标不显示，PecoFence 只显示栅栏里的项目": "Windows simgeleri gizlenir ve PecoFence yalnızca çitlerinizdekileri gösterir",
+  "没有归类的项目不显示，文件仍在桌面文件夹里": "Hiçbir çitte olmayan öğeler gösterilmez; dosyalar Masaüstü klasöründe kalır"
 }

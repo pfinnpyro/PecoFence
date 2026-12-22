@@ -1215,5 +1215,8 @@
   "文件对话框意外关闭了，请再试一次。": "The file dialog closed unexpectedly. Please try again.",
   "无法打开属性。": "Could not open Properties.",
   "早先的版本把一份布局存在了临时文件夹里：{0} 个栅栏，最后保存于 {1}。\n{2}\n要接着用吗？原来的文件夹保持原样。": "An earlier version kept a layout in the temporary folder. Fences: {0}. Last saved: {1}.\n{2}\nKeep using it here? The original folder stays as it is.",
-  "文件操作没有完成，请检查文件。": "The file operation did not finish. Please check the files."
+  "文件操作没有完成，请检查文件。": "The file operation did not finish. Please check the files.",
+  "隐藏，也不显示“桌面”栅栏": "Hidden, without the Desktop fence",
+  "Windows 自己的图标不显示，PecoFence 只显示栅栏里的项目": "Windows' own icons are hidden, and PecoFence shows only what is in your fences",
+  "没有归类的项目不显示，文件仍在桌面文件夹里": "Items in no fence are not shown; the files stay in your Desktop folder"
 }

@@ -841,7 +841,7 @@
       </div>
       <div class="group">
         <div class="card"><div class="l"><span class="ic">&#xE8A9;</span><div><div class="t" id="desktopIconsTitle">Windows 桌面图标</div><div class="s" id="desktopIconsHelp"></div></div></div>
-          <select id="desktopIcons" aria-labelledby="desktopIconsTitle" aria-describedby="desktopIconsHelp"><option value="hide">隐藏（推荐）</option><option value="showWithInbox">显示，也显示“桌面”栅栏</option><option value="showNoInbox">显示，不显示“桌面”栅栏</option></select></div>
+          <select id="desktopIcons" aria-labelledby="desktopIconsTitle" aria-describedby="desktopIconsHelp"><option value="hide">隐藏（推荐）</option><option value="hideNoInbox">隐藏，也不显示“桌面”栅栏</option><option value="showWithInbox">显示，也显示“桌面”栅栏</option><option value="showNoInbox">显示，不显示“桌面”栅栏</option></select></div>
         <div class="card child" id="desktopIconsPicCard"><div class="l"><div id="desktopIconsPic" aria-hidden="true"></div><div><div class="t" id="desktopIconsPicTitle"></div><div class="s" id="desktopIconsPicHelp"></div></div></div></div>
         <div class="card child" id="keepIconsCard"><div class="l"><div><div class="t">退出 PecoFence 时保持 Windows 桌面图标隐藏</div><div class="s">打开后，下次登录时桌面图标不会闪现。PecoFence 没有运行时桌面上没有图标；要恢复，右键桌面选“查看”→“显示桌面图标”</div></div></div><div class="toggle" role="switch" tabindex="0" data-bind="keepIconsHidden"></div></div>
       </div>
@@ -3567,7 +3567,7 @@
   // The small picture of the choice: coloured squares are files in a fence, the grey one a
   // file in no fence. With the Windows icons shown every file of a fence stands on the
   // desktop too, joined to its twin in the fence by a dashed line.
-  function desktopIconsPicture(shown, inboxFence) {
+  function desktopIconsPicture(shown, inboxFence, noLoose) {
     const colors = ['#4f9cf9', '#36b37e', '#f5a623'], grey = 'var(--text3)', rows = [13, 28, 43], last = 69;
     const sq = (x, y, fill) => `<rect x="${x}" y="${y}" width="13" height="13" rx="3" fill="${fill}"/>`;
     const fence = (y, h) => `<rect x="120.5" y="${y}.5" width="44" height="${h}" rx="5" fill="var(--card)" stroke="var(--control-strong)"/>`;
@@ -3576,23 +3576,26 @@
     s += fence(3, 57) + '<rect x="127" y="7" width="20" height="3" rx="1.5" fill="var(--text3)"/>' + rows.map((y, i) => sq(136, y, colors[i])).join('');
     if (inboxFence) s += fence(64, 22) + sq(136, last, grey);
     if (shown) s += rows.map((y, i) => same(y) + sq(10, y, colors[i])).join('') + (inboxFence ? same(last) : '');
-    if (shown || !inboxFence) s += sq(10, last, grey);
+    if ((shown || !inboxFence) && !noLoose) s += sq(10, last, grey);
     return `<svg width="176" height="100" viewBox="0 0 176 100" style="display:block">${s}</svg>`;
   }
   function bindDesktopIcons() {
     const s = state.settings, select = document.getElementById('desktopIcons');
     const arranged = (state.fences || []).some(f => f.kind === 'inbox' && f.desktopLayout);
-    const value = s.hideRealIcons ? 'hide' : s.hideInboxWhenIconsShown || arranged ? 'showNoInbox' : 'showWithInbox';
+    const value = s.hideRealIcons ? (s.hideLooseItems ? 'hideNoInbox' : 'hide') : s.hideInboxWhenIconsShown || arranged ? 'showNoInbox' : 'showWithInbox';
     select.querySelector('option[value=showWithInbox]').disabled = arranged;
     select.value = value;
+    const hidden = value === 'hide' || value === 'hideNoInbox';
     document.getElementById('desktopIconsHelp').textContent = {
+      hideNoInbox: t("Windows 自己的图标不显示，PecoFence 只显示栅栏里的项目"),
       hide: t("Windows 自己的图标不显示，桌面上的文件都由 PecoFence 显示"),
       showWithInbox: t("Windows 照常显示桌面上的所有文件，PecoFence 的栅栏也显示它们"),
       showNoInbox: t("Windows 照常显示桌面上的所有文件，PecoFence 的栅栏也显示它们"),
     }[value];
-    document.getElementById('desktopIconsPic').innerHTML = desktopIconsPicture(value !== 'hide', value === 'showWithInbox' || (value === 'hide' && !arranged));
-    document.getElementById('desktopIconsPicTitle').textContent = value === 'hide' ? t("每个文件只显示一次") : t("栅栏里的文件会显示两次");
+    document.getElementById('desktopIconsPic').innerHTML = desktopIconsPicture(!hidden, value === 'showWithInbox' || (value === 'hide' && !arranged), value === 'hideNoInbox');
+    document.getElementById('desktopIconsPicTitle').textContent = hidden ? t("每个文件只显示一次") : t("栅栏里的文件会显示两次");
     document.getElementById('desktopIconsPicHelp').textContent = {
+      hideNoInbox: t("没有归类的项目不显示，文件仍在桌面文件夹里"),
       hide: arranged
         ? t("归了类的在栅栏里，其他的在桌面上。回收站等系统图标也由 PecoFence 显示")
         : t("归了类的在栅栏里，其他的在“桌面”栅栏里。回收站等系统图标也在“桌面”栅栏里"),
@@ -3603,11 +3606,12 @@
     }[value];
     // The reason of the greyed choice shows in the row.
     document.getElementById('desktopIconsPicHelp').classList.toggle('more', !(arranged && value === 'showNoInbox'));
-    reveal(document.getElementById('keepIconsCard'), value === 'hide');
+    reveal(document.getElementById('keepIconsCard'), hidden);
     select.onchange = () => {
       const settings = state.settings;
-      settings.hideRealIcons = select.value === 'hide';
-      if (select.value !== 'hide') settings.hideInboxWhenIconsShown = select.value === 'showNoInbox';
+      settings.hideRealIcons = select.value === 'hide' || select.value === 'hideNoInbox';
+      if (settings.hideRealIcons) settings.hideLooseItems = select.value === 'hideNoInbox';
+      else settings.hideInboxWhenIconsShown = select.value === 'showNoInbox';
       bindDesktopIcons();
       commit('hideRealIcons');
     };

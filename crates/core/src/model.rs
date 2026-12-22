@@ -267,6 +267,10 @@ pub struct Settings {
     /// show only among Windows' own desktop icons.
     #[serde(default)]
     pub hide_inbox_when_icons_shown: bool,
+    /// While `hideRealIcons` is on, the inbox fence has no window either: items in no fence
+    /// are not shown at all. The files stay where they are.
+    #[serde(default)]
+    pub hide_loose_items: bool,
     /// A rectangle drawn on the empty desktop that touches no fence shows the 「新建栅栏」 and
     /// 「在此显示文件夹…」 buttons at its corner.
     #[serde(default = "default_true")]
@@ -596,6 +600,7 @@ impl Default for Settings {
             hide_real_icons: true,
             keep_icons_hidden: false,
             hide_inbox_when_icons_shown: false,
+            hide_loose_items: false,
             offer_new_fence: true,
             per_desktop_fences: false,
             feature_tips: true,

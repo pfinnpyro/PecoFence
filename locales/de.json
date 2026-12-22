@@ -1215,5 +1215,8 @@
   "文件对话框意外关闭了，请再试一次。": "Der Dateidialog wurde unerwartet geschlossen. Bitte noch einmal versuchen.",
   "无法打开属性。": "Die Eigenschaften konnten nicht geöffnet werden.",
   "早先的版本把一份布局存在了临时文件夹里：{0} 个栅栏，最后保存于 {1}。\n{2}\n要接着用吗？原来的文件夹保持原样。": "Eine frühere Version hat ein Layout im temporären Ordner abgelegt. Bereiche: {0}. Zuletzt gespeichert: {1}.\n{2}\nHier weiterverwenden? Der ursprüngliche Ordner bleibt unverändert.",
-  "文件操作没有完成，请检查文件。": "Der Dateivorgang wurde nicht abgeschlossen. Bitte die Dateien prüfen."
+  "文件操作没有完成，请检查文件。": "Der Dateivorgang wurde nicht abgeschlossen. Bitte die Dateien prüfen.",
+  "隐藏，也不显示“桌面”栅栏": "Ausblenden, auch ohne „Desktop“-Zaun",
+  "Windows 自己的图标不显示，PecoFence 只显示栅栏里的项目": "Die Windows-Symbole sind ausgeblendet; PecoFence zeigt nur, was in Ihren Zäunen liegt",
+  "没有归类的项目不显示，文件仍在桌面文件夹里": "Elemente ohne Zaun werden nicht angezeigt; die Dateien bleiben im Desktop-Ordner"
 }

@@ -1215,5 +1215,8 @@
   "文件对话框意外关闭了，请再试一次。": "A caixa de diálogo de arquivos foi fechada inesperadamente. Tente novamente.",
   "无法打开属性。": "Não foi possível abrir as propriedades.",
   "早先的版本把一份布局存在了临时文件夹里：{0} 个栅栏，最后保存于 {1}。\n{2}\n要接着用吗？原来的文件夹保持原样。": "Uma versão anterior guardou um layout na pasta temporária. Grupos: {0}. Salvo pela última vez: {1}.\n{2}\nContinuar usando aqui? A pasta original fica como está.",
-  "文件操作没有完成，请检查文件。": "A operação com os arquivos não foi concluída. Verifique os arquivos."
+  "文件操作没有完成，请检查文件。": "A operação com os arquivos não foi concluída. Verifique os arquivos.",
+  "隐藏，也不显示“桌面”栅栏": "Ocultos, sem a cerca “Área de Trabalho”",
+  "Windows 自己的图标不显示，PecoFence 只显示栅栏里的项目": "Os ícones do Windows ficam ocultos e o PecoFence mostra só o que está nas cercas",
+  "没有归类的项目不显示，文件仍在桌面文件夹里": "Itens fora das cercas não são mostrados; os arquivos continuam na pasta Área de Trabalho"
 }
